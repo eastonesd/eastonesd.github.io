@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>東石｜已搬到新網址</title>
+<script>
+// 115/12/11 東石的倉庫改名：舊網址自動帶到新網址，保留後面的頁面路徑、查詢參數與 # 內容。
+// （放在 eastonesd.github.io 的 404 頁：舊名字已不存在，所以舊網址都會落到這裡。GitHub 的舊名自動轉址也因此保持有效。）
+(function () {
+  var MOVED = { "eastone.com": "official", "eastone.saga": "studio", "eastone.studio": "studio", "eastone.stock": "official/stock",
+                "eastone.ecommerce": "ec", "eastone.trader": "trader", "saga.ai": "studio" };
+  var m = location.pathname.match(/^\/([^\/]+)(\/.*)?$/);
+  var to = m && MOVED[m[1]];
+  if (to) {
+    var rest = m[2] || "/";
+    // 東石行情的資料檔已搬進家辦的 data/
+    if (m[1] === "eastone.stock" && /^\/data\//.test(rest)) to = "official";
+    location.replace("/" + to + rest + location.search + location.hash);
+  } else {
+    document.addEventListener("DOMContentLoaded", function () { document.getElementById("msg").textContent = "找不到這個頁面。"; });
+  }
+})();
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1b33;color:#e8d9b0;font:16px/1.7 "PingFang TC","Microsoft JhengHei",sans-serif;text-align:center}a{color:#d4b66a}</style>
+</head>
+<body><p><span id="msg">已搬到新網址，正在帶您過去……</span><br><a href="https://eastonesd.github.io/official/">東石家族辦公室</a></p></body>
+</html>
