@@ -10,13 +10,18 @@
 // （放在 eastonesd.github.io 的 404 頁：舊名字已不存在，所以舊網址都會落到這裡。GitHub 的舊名自動轉址也因此保持有效。）
 (function () {
   var MOVED = { "eastone.com": "official", "eastone.saga": "studio", "eastone.studio": "studio", "eastone.stock": "official/stock", "stock": "official/stock",
-                "eastone.ecommerce": "ec", "eastone.trader": "trader", "saga.ai": "studio" };
+                "eastone.ecommerce": "studio", "ec": "studio", "eastone.trader": "trader", "saga.ai": "studio" };
   var m = location.pathname.match(/^\/([^\/]+)(\/.*)?$/);
   var to = m && MOVED[m[1]];
   if (to) {
     var rest = m[2] || "/";
     // 東石行情的資料檔已搬進家辦的 data/
     if ((m[1] === "eastone.stock" || m[1] === "stock") && /^\/data\//.test(rest)) to = "official";
+    // 115/12/14 東石電商併入工坊：Threads 授權頁搬到 /studio/ec/，其他頁面（舊儀表板）改看工坊的分潤線
+    if (m[1] === "ec" || m[1] === "eastone.ecommerce") {
+      if (!/token\.html$/.test(rest)) { location.replace("/studio/#/ec"); return; }
+      rest = "/ec/token.html";
+    }
     location.replace("/" + to + rest + location.search + location.hash);
   } else {
     document.addEventListener("DOMContentLoaded", function () { document.getElementById("msg").textContent = "找不到這個頁面。"; });
